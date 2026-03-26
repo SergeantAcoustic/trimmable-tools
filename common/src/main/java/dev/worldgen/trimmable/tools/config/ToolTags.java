@@ -3,6 +3,7 @@ package dev.worldgen.trimmable.tools.config;
 import dev.worldgen.trimmable.tools.TrimmableTools;
 import dev.worldgen.trimmable.tools.resource.TrimmableToolsResourceHelper;
 import dev.worldgen.trimmable.tools.tag.ClientTags;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -12,7 +13,8 @@ import java.util.Map;
 import java.util.Set;
 
 public class ToolTags {
-    public static final Set<ResourceLocation> EVERYTHING_TRIMMABLE = tag(ItemTags.TRIMMABLE_ARMOR);
+    public static final TagKey<Item> TRIMMABLE_ARMOR = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("minecraft", "trimmable_armor"));
+    public static final Set<ResourceLocation> EVERYTHING_TRIMMABLE = tag(TRIMMABLE_ARMOR);
     public static final ResourceLocation UNKNOWN = TrimmableTools.id("unknown");
 
     private static Set<ResourceLocation> tag(TagKey<Item> tag) {
